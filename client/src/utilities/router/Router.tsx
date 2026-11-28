@@ -8,7 +8,7 @@ const HomeLazy = lazy(() => import("../../pages/Home/Home.tsx"))
 const ResumeLazy = lazy(() => import("../../pages/Resume/Resume.tsx"));
 const BlogLazy = lazy(() => import("../../pages/Blog/Blog.tsx"));
 const BlogArticleLazy = lazy(() => import("../../pages/BlogArticle/BlogArticle.tsx"));
-const FallbackLazy = lazy(() => import("../../pages/Failed/Failed.tsx"))
+const FailedLazy = lazy(() => import("../../pages/Failed/Failed.tsx"))
 
 export const Router = createBrowserRouter([
     {
@@ -51,7 +51,7 @@ export const Router = createBrowserRouter([
                 path: FallbackRoute,
                 element: (
                     <Suspense>
-                        <FallbackLazy/>
+                        <FailedLazy errorText={"The page you're looking for does not exist or was moved."} statusCode={404}/>
                     </Suspense>
                 )
             }

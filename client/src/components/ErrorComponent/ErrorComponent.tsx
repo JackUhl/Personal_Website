@@ -1,5 +1,5 @@
 import error from "../../assets/svg/error.svg"
-import { flexGap, flexRow, flexWrap } from "../../styling/shared.module.css";
+import { flexColumn, flexGap, flexRow, flexWrap } from "../../styling/shared.module.css";
 import { classNameJoin } from "../../utilities/helpers/ClassnameJoiner/ClassnameJoiner";
 import WindowComponent from "../WindowComponent/WindowComponent";
 import { errorDialog, errorIcon } from "./ErrorComponent.module.css";
@@ -12,7 +12,10 @@ export default function ErrorComponent(props: IErrorComponent) {
             <div className={errorDialog} data-testid="error">
                 <div className={classNameJoin([flexRow, flexGap, flexWrap])}>
                     <img src={error} className={errorIcon} />
-                    <p>{props.errorText}</p>
+                    <div className={classNameJoin([flexColumn])}>
+                        <h2>Error Code: {props.statusCode}</h2>
+                        <p>{props.errorText}</p>
+                    </div>
                 </div>
             </div>
         </WindowComponent>

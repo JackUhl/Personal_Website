@@ -29,7 +29,7 @@ export default function Blog() {
 
     const isMobile = useIsMobile();
     const serviceCall = useMemo(() => BlogService.GetAllBlogs(), []);
-    const { response, loadingState } = useFetch(serviceCall);
+    const { response, loadingState, statusCode } = useFetch(serviceCall);
     const isAdmin = useContext(AuthenticationContext);
     useHeartbeat(isAdmin && editMode);
 
@@ -44,7 +44,7 @@ export default function Blog() {
     }
 
     if (loadingState == LoadingState.failed) {
-        return <Failed />
+        return <Failed statusCode={statusCode} />
     }
 
     const handleAddBlog = () => {

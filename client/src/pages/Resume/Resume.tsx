@@ -33,7 +33,7 @@ export default function Resume() {
 
     const isMobile = useIsMobile();
     const serviceCall = useMemo(() => ResumeService.GetResume(), []);
-    const { response, loadingState } = useFetch(serviceCall);
+    const { response, loadingState, statusCode } = useFetch(serviceCall);
     const isAdmin = useContext(AuthenticationContext);
     useHeartbeat(isAdmin && editMode);
 
@@ -70,7 +70,7 @@ export default function Resume() {
     }
 
     if (loadingState == LoadingState.failed) {
-        return <Failed />
+        return <Failed statusCode={statusCode} />
     }
 
     return (

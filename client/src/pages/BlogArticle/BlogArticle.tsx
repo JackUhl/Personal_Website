@@ -30,7 +30,7 @@ export default function BlogArticle() {
     const [failedSubmit, setFailedSubmit] = useState(false);
 
     const serviceCall = useMemo(() => BlogService.GetBlog(id), [id]);
-    const { response, loadingState } = useFetch(serviceCall);
+    const { response, loadingState, statusCode } = useFetch(serviceCall);
     const isMobile = useIsMobile();
     const { hash } = useLocation();
 
@@ -129,7 +129,7 @@ export default function BlogArticle() {
     }
 
     if (loadingState == LoadingState.failed) {
-        return <Failed />
+        return <Failed statusCode={statusCode} />
     }
 
     return (

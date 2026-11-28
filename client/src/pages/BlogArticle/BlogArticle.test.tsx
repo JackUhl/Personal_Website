@@ -80,11 +80,12 @@ describe('BlogArticle', () => {
         });
 
         it('renders the Failed component when the fetch fails', () => {
-            mockUseFetch.mockReturnValue({ response: undefined, loadingState: LoadingState.failed });
+            mockUseFetch.mockReturnValue({ response: undefined, loadingState: LoadingState.failed, statusCode: 404 });
 
             customRender();
 
             expect(screen.getByTestId('error')).toBeInTheDocument();
+            expect(screen.getByText('Error Code: 404')).toBeInTheDocument();
         });
     });
 
