@@ -5,6 +5,11 @@
         "client",
         "server"
     ],
+    "overrides": {
+        "typed-css-modules": {
+            "yargs": "^17.7.3"
+        }
+    },
     "scripts": {
         "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
         "build": "npm run build --workspace=server && npm run build --workspace=client",
