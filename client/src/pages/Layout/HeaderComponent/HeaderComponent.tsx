@@ -1,14 +1,15 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
+import logo from "../../../assets/logo/logo.png";
 import burgerMenu from "../../../assets/svg/burgerMenu.svg"
 import { AuthenticationContext } from "../../../contexts/AuthenticationContext";
 import { useIsMobile } from "../../../hooks/useIsMobile/useIsMobile";
 import { NavItems } from "../../../models/constants/NavBarConstants";
 import { HomeRoute } from "../../../models/constants/RouteConstants";
-import { alignItemsCenter, columnGap, flexColumn, flexRow, justifyContentAround, justifyContentBetween } from "../../../styling/shared.module.css";
+import { alignItemsCenter, columnGap, columnGapMini, flexColumn, flexRow, justifyContentAround, justifyContentBetween } from "../../../styling/shared.module.css";
 import { classNameJoin } from "../../../utilities/helpers/ClassnameJoiner/ClassnameJoiner";
-import { adminModeIndicator, collapseState, expandedState, hamburgerMenuStyle, headerBar, headerTitle, mobileItemsBox, mobileMenu, name, navigationItem, navigationItemSelectable, navigationItemSelected } from "./HeaderComponent.module.css";
+import { adminModeIndicator, collapseState, expandedState, hamburgerMenuStyle, headerBar, headerLogo, headerTitle, mobileItemsBox, mobileMenu, name, navigationItem, navigationItemSelectable, navigationItemSelected } from "./HeaderComponent.module.css";
 
 export default function HeaderComponent() {
     const [mobileMenuExpanded, setMobileMenuExpanded] = useState(false)
@@ -72,10 +73,13 @@ export default function HeaderComponent() {
     return (
         <div className={classNameJoin([flexRow, alignItemsCenter, justifyContentBetween, headerBar])}>
             <Link to={HomeRoute} className={navigationItem} data-testid="header-title-link">
-                <div className={headerTitle}>
-                    <p className={name}>Jackson Uhl</p>
-                    <p>Software Developer</p>
-                    {isAdmin && <p>Admin Mode: <span className={adminModeIndicator}>Enabled</span></p>}
+                <div className={classNameJoin([flexRow, columnGapMini, alignItemsCenter])}>
+                    <div className={headerTitle}>
+                        <p className={name}>Jackson Uhl</p>
+                        <p>Software Developer</p>
+                        {isAdmin && <p>Admin Mode: <span className={adminModeIndicator}>Enabled</span></p>}
+                    </div>
+                    <img src={logo} className={headerLogo} />
                 </div>
             </Link>
             {isMobile ? hamburgerMenu : navItems}

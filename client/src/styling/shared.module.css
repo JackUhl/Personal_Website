@@ -29,12 +29,24 @@
     gap: var(--sizing-6);
 }
 
+.flexGapMini {
+    gap: var(--sizing-3);
+}
+
 .rowGap {
     row-gap: var(--sizing-6);
 }
 
+.rowGapMini {
+    row-gap: var(--sizing-3);
+}
+
 .columnGap {
     column-gap: var(--sizing-6);
+}
+
+.columnGapMini {
+    column-gap: var(--sizing-3);
 }
 
 .alignItemsCenter {

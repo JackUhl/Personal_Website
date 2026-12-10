@@ -13,8 +13,12 @@
     border-left: 3px solid var(--tertiary-color);
 }
 
+.headerLogo {
+    width: 50px;
+}
+
 .hamburgerMenuStyle {
-    width: var(--sizing-6);
+    width: 40px;
     cursor: pointer;
     user-select: none;
     filter: var(--svg-icon-filter);
