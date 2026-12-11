@@ -3,13 +3,14 @@
   "private": true,
   "main": "server.js",
   "scripts": {
-    "dev": "ts-node src/server.ts",
-    "build": "tsc",
+    "dev": "npm run swaggerGen && ts-node src/server.ts",
+    "build": "tsc && npm run swaggerGen",
     "start": "node dist/server.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "swaggerGen": "ts-node src/swagger/swagger.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1029.0",
@@ -25,7 +26,8 @@
     "multer": "^2.5.0",
     "node-cache": "^5.1.2",
     "passport": "^0.7.0",
-    "passport-google-oauth20": "^2.0.0"
+    "passport-google-oauth20": "^2.0.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.34.0",
@@ -37,10 +39,12 @@
     "@types/node": "^22.14.1",
     "@types/passport": "^1.0.17",
     "@types/passport-google-oauth20": "^2.0.16",
+    "@types/swagger-ui-express": "^4.1.8",
     "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^9.34.0",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "globals": "^16.3.0",
+    "swagger-autogen": "^2.23.7",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.41.0",

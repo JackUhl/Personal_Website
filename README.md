@@ -121,13 +121,14 @@ Create a .env (or .env.docker) file at the root of the /server directory and pop
 ./server/package.json scripts:
 | Name | Description |
 | ------ | ------ |
-| dev | Runs the development version |
-| build | Builds the back-end application |
+| dev | Generates the OpenAPI specification and runs the development version |
+| build | Generates the OpenAPI specification and builds the back-end application |
 | start | Runs the built back-end application |
 | lint | Runs eslint |
 | lint:fix | Runs eslint with auto-fixes |
 | test | Runs unit tests with Vitest |
 | test:coverage | Runs unit tests with coverage reporting |
+| swaggerGen | Generates the OpenAPI specification in `server/dist/openapi.json` |
 
 Quick note: in order to start the back-end application you need to build it first.
 

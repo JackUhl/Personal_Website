@@ -3,9 +3,11 @@ import 'dotenv/config'
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import session from 'express-session';
+import fs from "fs";
 import multer from 'multer';
 import passport from 'passport';
 import path from 'path';
+import swaggerUi from "swagger-ui-express";
 
 import { AuthenticationCallback, AuthenticationLogout, GetAuthenticationStatus } from './controllers/AuthenticationController/AuthenticationController';
 import { CreateBlogController } from './controllers/BlogController/BlogController';
@@ -16,17 +18,6 @@ import { CreateResumeHandler } from './handlers/ResumeHandler/ResumeHandler';
 import { CreateUploadHandler } from './handlers/UploadHandler/UploadHandler';
 import { EnsureAuthenticated } from './middleware/AuthenticationMiddleware';
 import { AuthenticationDatabase, BlogDatabase, ResumeDatabase, SessionsCollection } from './models/constants/MongoConstants';
-import {
-    apiRoute,
-    authCallbackRoute,
-    authLoginRoute,
-    authLogoutRoute,
-    authStatusRoute,
-    blogIdParam,
-    blogRoute,
-    resumeRoute,
-    uploadRoute,
-} from './models/constants/RouteConstants';
 import { CreateBlogRepository } from './repositories/BlogRepository/BlogRepository';
 import { CreateResumeRepository } from './repositories/ResumeRepository/ResumeRepository';
 import { CreateS3Service } from './services/S3Service';
@@ -47,7 +38,7 @@ const isProduction = process.env.NODE_ENV as string == "production"
 
 // Add middleware
 if(isProduction) {
-    app.use(apiRoute, rateLimit({
+    app.use("/api", rateLimit({
         windowMs: 15 * 60 * 1000,
         max: 100,
         standardHeaders: true,
@@ -79,10 +70,28 @@ passport.deserializeUser((id, done) => {
 
 passport.use(CreateGoogleStrategy());
 
-// Add client static files
+// Variables
 const clientDistPath = path.join(__dirname, '..', '..', 'client', 'dist');
 const clientDistFile = "index.html";
+
+// Add client static files
 app.use(express.static(clientDistPath));
+
+// Swagger
+if (!isProduction) {
+    const openapi = JSON.parse(
+        fs.readFileSync(path.join(__dirname, "..", "dist", "openapi.json"), "utf8")
+    );
+
+    app.use("/api/swagger", swaggerUi.serve, swaggerUi.setup(openapi));
+}
+
+app.get('/api', (_req, res) => {
+    // #swagger.ignore = true
+    res.json({
+        name: 'Personal Website API',
+    });
+});
 
 const InitializeServer = async () => {
     // Declared services for manual dependency injection
@@ -114,26 +123,26 @@ const InitializeServer = async () => {
 
     // API paths
     // Authentication
-    app.get(path.posix.join(apiRoute, authLoginRoute), passport.authenticate('google', { scope: ['openid'] }));
-    app.get(path.posix.join(apiRoute, authCallbackRoute), passport.authenticate('google', { failureRedirect: '/' }), AuthenticationCallback);
-    app.get(path.posix.join(apiRoute, authStatusRoute), GetAuthenticationStatus);
-    app.get(path.posix.join(apiRoute, authLogoutRoute), AuthenticationLogout);
+    app.get('/api/auth/login', /* #swagger.tags = ['Authentication'] */ passport.authenticate('google', { scope: ['openid'] }));
+    app.get('/api/auth/callback', /* #swagger.tags = ['Authentication'] */ passport.authenticate('google', { failureRedirect: '/' }), AuthenticationCallback);
+    app.get('/api/auth/status', /* #swagger.tags = ['Authentication'] */ GetAuthenticationStatus);
+    app.get('/api/auth/logout', /* #swagger.tags = ['Authentication'] */ AuthenticationLogout);
 
     // Resume
-    app.get(path.posix.join(apiRoute, resumeRoute), resumeController.GetResume);
-    app.put(path.posix.join(apiRoute, resumeRoute), EnsureAuthenticated, resumeController.PutResume)
+    app.get('/api/resume', /* #swagger.tags = ['Resume'] */ resumeController.GetResume);
+    app.put('/api/resume', /* #swagger.tags = ['Resume'] */ EnsureAuthenticated, resumeController.PutResume)
 
     // Blog
-    app.get(path.posix.join(apiRoute, blogRoute), blogController.GetAllBlogs);
-    app.get(path.posix.join(apiRoute, blogRoute, blogIdParam), blogController.GetSpecificBlog);
-    app.post(path.posix.join(apiRoute, blogRoute), EnsureAuthenticated, blogController.PostBlog);
-    app.put(path.posix.join(apiRoute, blogRoute, blogIdParam), EnsureAuthenticated, blogController.PutBlog);
-    app.delete(path.posix.join(apiRoute, blogRoute, blogIdParam), EnsureAuthenticated, blogController.DeleteBlog);
+    app.get('/api/blog', /* #swagger.tags = ['Blog'] */ blogController.GetAllBlogs);
+    app.get('/api/blog/:blogId', /* #swagger.tags = ['Blog'] */ blogController.GetSpecificBlog);
+    app.post('/api/blog', /* #swagger.tags = ['Blog'] */ EnsureAuthenticated, blogController.PostBlog);
+    app.put('/api/blog/:blogId', /* #swagger.tags = ['Blog'] */ EnsureAuthenticated, blogController.PutBlog);
+    app.delete('/api/blog/:blogId', /* #swagger.tags = ['Blog'] */ EnsureAuthenticated, blogController.DeleteBlog);
 
     // Upload
-    app.get(path.posix.join(apiRoute, uploadRoute, '*'), uploadController.GetFile);
-    app.post(path.posix.join(apiRoute, uploadRoute), EnsureAuthenticated, upload.single('file'), uploadController.PostFile);
-    app.delete(path.posix.join(apiRoute, uploadRoute, '*'), EnsureAuthenticated, uploadController.DeleteFile);
+    app.get('/api/upload/*', /* #swagger.tags = ['Upload'] */ uploadController.GetFile);
+    app.post('/api/upload', /* #swagger.tags = ['Upload'] */ EnsureAuthenticated, upload.single('file'), uploadController.PostFile);
+    app.delete('/api/upload/*', /* #swagger.tags = ['Upload'] */ EnsureAuthenticated, uploadController.DeleteFile);
 
     // Serve static client
     app.get('*', (req, res) => {
