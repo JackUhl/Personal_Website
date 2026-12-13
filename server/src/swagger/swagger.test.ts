@@ -40,7 +40,15 @@ describe("Swagger generation", () => {
         expect(generateMock).toHaveBeenCalledWith(
             path.join(outputDirectory, "openapi.json"),
             [path.join(__dirname, "..", "server.ts")],
-            { info: { title: "Personal Website API", version: "1.0.0" } },
+            {
+                info: { title: "Personal Website API", version: "1.0.0" },
+                components: {
+                    "@schemas": {
+                        ResumeRequest: expect.any(Object),
+                        MutateBlogRequest: expect.any(Object),
+                    },
+                },
+            },
         );
     });
 

@@ -83,18 +83,18 @@ if (!isProduction) {
         fs.readFileSync(path.join(__dirname, "..", "dist", "openapi.json"), "utf8")
     );
 
-    app.use("/api/swagger", swaggerUi.serve, swaggerUi.setup(openapi));
+    app.use("/api", swaggerUi.serve);
+    app.get('/api', /* #swagger.ignore = true */ swaggerUi.setup(openapi));
+} else {
+    app.get('/api', (_req, res) => {
+        // #swagger.ignore = true
+        res.json({
+            name: 'Personal Website API',
+        });
+    });
 }
 
-app.get('/api', (_req, res) => {
-    // #swagger.ignore = true
-    res.json({
-        name: 'Personal Website API',
-    });
-});
-
 const InitializeServer = async () => {
-    // Declared services for manual dependency injection
     // Clients
     const s3Client = CreateS3Client();
     const resumeClient = await CreateMongooseClient(ResumeDatabase);
@@ -123,20 +123,32 @@ const InitializeServer = async () => {
 
     // API paths
     // Authentication
-    app.get('/api/auth/login', /* #swagger.tags = ['Authentication'] */ passport.authenticate('google', { scope: ['openid'] }));
-    app.get('/api/auth/callback', /* #swagger.tags = ['Authentication'] */ passport.authenticate('google', { failureRedirect: '/' }), AuthenticationCallback);
-    app.get('/api/auth/status', /* #swagger.tags = ['Authentication'] */ GetAuthenticationStatus);
-    app.get('/api/auth/logout', /* #swagger.tags = ['Authentication'] */ AuthenticationLogout);
+    app.get('/api/auth/login', /* #swagger.ignore = true */ passport.authenticate('google', { scope: ['openid'] }));
+    app.get('/api/auth/callback', /* #swagger.ignore = true */ passport.authenticate('google', { failureRedirect: '/' }), AuthenticationCallback);
+    app.get('/api/auth/status', /* #swagger.ignore = true */ GetAuthenticationStatus);
+    app.get('/api/auth/logout', /* #swagger.ignore = true */ AuthenticationLogout);
 
     // Resume
     app.get('/api/resume', /* #swagger.tags = ['Resume'] */ resumeController.GetResume);
-    app.put('/api/resume', /* #swagger.tags = ['Resume'] */ EnsureAuthenticated, resumeController.PutResume)
+    app.put('/api/resume', /* #swagger.tags = ['Resume']
+        #swagger.requestBody = { required: true, content: {
+            "application/json": { schema: { $ref: "#/components/schemas/ResumeRequest" } }
+        } }
+    */ EnsureAuthenticated, resumeController.PutResume)
 
     // Blog
     app.get('/api/blog', /* #swagger.tags = ['Blog'] */ blogController.GetAllBlogs);
     app.get('/api/blog/:blogId', /* #swagger.tags = ['Blog'] */ blogController.GetSpecificBlog);
-    app.post('/api/blog', /* #swagger.tags = ['Blog'] */ EnsureAuthenticated, blogController.PostBlog);
-    app.put('/api/blog/:blogId', /* #swagger.tags = ['Blog'] */ EnsureAuthenticated, blogController.PutBlog);
+    app.post('/api/blog', /* #swagger.tags = ['Blog']
+        #swagger.requestBody = { required: true, content: {
+            "application/json": { schema: { $ref: "#/components/schemas/MutateBlogRequest" } }
+        } }
+    */ EnsureAuthenticated, blogController.PostBlog);
+    app.put('/api/blog/:blogId', /* #swagger.tags = ['Blog']
+        #swagger.requestBody = { required: true, content: {
+            "application/json": { schema: { $ref: "#/components/schemas/MutateBlogRequest" } }
+        } }
+    */ EnsureAuthenticated, blogController.PutBlog);
     app.delete('/api/blog/:blogId', /* #swagger.tags = ['Blog'] */ EnsureAuthenticated, blogController.DeleteBlog);
 
     // Upload
