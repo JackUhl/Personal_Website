@@ -20,8 +20,6 @@ function createResponse<T>(data: T): AxiosResponse<T> {
     };
 }
 
-const baseUrl = `${import.meta.env.VITE_API_URL}${BlogApiRoute}`;
-
 const mockBlogItem: BlogItem = {
     _id: "abc123",
     title: "Test Blog",
@@ -52,7 +50,7 @@ describe('BlogService', () => {
 
             await BlogService.GetAllBlogs();
 
-            expect(mockedAxios.get).toHaveBeenCalledWith(baseUrl, { timeout: AxiosTimeoutInMs });
+            expect(mockedAxios.get).toHaveBeenCalledWith(BlogApiRoute, { timeout: AxiosTimeoutInMs });
         });
 
         it('returns the list of blog items', async () => {
@@ -76,7 +74,7 @@ describe('BlogService', () => {
 
             await BlogService.GetBlog('abc123');
 
-            expect(mockedAxios.get).toHaveBeenCalledWith(`${baseUrl}/abc123`, { timeout: AxiosTimeoutInMs });
+            expect(mockedAxios.get).toHaveBeenCalledWith(`${BlogApiRoute}/abc123`, { timeout: AxiosTimeoutInMs });
         });
 
         it('returns the blog item', async () => {
@@ -100,7 +98,7 @@ describe('BlogService', () => {
 
             await BlogService.PostBlog(mockMutateBlogItem);
 
-            expect(mockedAxios.post).toHaveBeenCalledWith(baseUrl, mockMutateBlogItem, { timeout: AxiosTimeoutInMs });
+            expect(mockedAxios.post).toHaveBeenCalledWith(BlogApiRoute, mockMutateBlogItem, { timeout: AxiosTimeoutInMs });
         });
 
         it('returns the created blog item', async () => {
@@ -124,7 +122,7 @@ describe('BlogService', () => {
 
             await BlogService.PutBlog('abc123', mockMutateBlogItem);
 
-            expect(mockedAxios.put).toHaveBeenCalledWith(`${baseUrl}/abc123`, mockMutateBlogItem, { timeout: AxiosTimeoutInMs });
+            expect(mockedAxios.put).toHaveBeenCalledWith(`${BlogApiRoute}/abc123`, mockMutateBlogItem, { timeout: AxiosTimeoutInMs });
         });
 
         it('returns the updated blog item', async () => {
@@ -148,7 +146,7 @@ describe('BlogService', () => {
 
             await BlogService.DeleteBlog('abc123');
 
-            expect(mockedAxios.delete).toHaveBeenCalledWith(`${baseUrl}/abc123`, { timeout: AxiosTimeoutInMs });
+            expect(mockedAxios.delete).toHaveBeenCalledWith(`${BlogApiRoute}/abc123`, { timeout: AxiosTimeoutInMs });
         });
 
         it('propagates errors from axios', async () => {

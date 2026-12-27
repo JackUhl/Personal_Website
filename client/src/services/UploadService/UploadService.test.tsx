@@ -19,8 +19,6 @@ function createResponse<T>(data: T): AxiosResponse<T> {
     };
 }
 
-const baseUrl = `${import.meta.env.VITE_API_URL}${UploadApiRoute}`;
-
 describe('UploadService', () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -30,12 +28,12 @@ describe('UploadService', () => {
         it('returns the correct URL for a given key', () => {
             const result = UploadService.GetFile('my-image.png');
 
-            expect(result).toBe(`${baseUrl}/my-image.png`);
+            expect(result).toBe(`${UploadApiRoute}/my-image.png`);
         });
 
         it('returns different URLs for different keys', () => {
-            expect(UploadService.GetFile('file-a.png')).toBe(`${baseUrl}/file-a.png`);
-            expect(UploadService.GetFile('file-b.pdf')).toBe(`${baseUrl}/file-b.pdf`);
+            expect(UploadService.GetFile('file-a.png')).toBe(`${UploadApiRoute}/file-a.png`);
+            expect(UploadService.GetFile('file-b.pdf')).toBe(`${UploadApiRoute}/file-b.pdf`);
         });
     });
 
@@ -47,7 +45,7 @@ describe('UploadService', () => {
             await UploadService.PostFile(file);
 
             expect(mockedAxios.post).toHaveBeenCalledWith(
-                baseUrl,
+                UploadApiRoute,
                 expect.any(FormData),
                 { timeout: AxiosLongTimeoutInMs, headers: { "Content-Type": "multipart/form-data" } }
             );
@@ -87,7 +85,7 @@ describe('UploadService', () => {
 
             await UploadService.DeleteFile('uploaded-key.png');
 
-            expect(mockedAxios.delete).toHaveBeenCalledWith(`${baseUrl}/uploaded-key.png`);
+            expect(mockedAxios.delete).toHaveBeenCalledWith(`${UploadApiRoute}/uploaded-key.png`);
         });
 
         it('propagates errors from axios', async () => {

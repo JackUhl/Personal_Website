@@ -20,8 +20,6 @@ function createResponse<T>(data: T): AxiosResponse<T> {
     };
 }
 
-const baseUrl = `${import.meta.env.VITE_API_URL}${ResumeApiRoute}`;
-
 const mockResumeItems: ResumeItems = {
     workExperiences: [],
     educationExperiences: [],
@@ -40,7 +38,7 @@ describe('ResumeService', () => {
 
             await ResumeService.GetResume();
 
-            expect(mockedAxios.get).toHaveBeenCalledWith(baseUrl, { timeout: AxiosTimeoutInMs });
+            expect(mockedAxios.get).toHaveBeenCalledWith(ResumeApiRoute, { timeout: AxiosTimeoutInMs });
         });
 
         it('returns the resume items', async () => {
@@ -64,7 +62,7 @@ describe('ResumeService', () => {
 
             await ResumeService.PutResume(mockResumeItems);
 
-            expect(mockedAxios.put).toHaveBeenCalledWith(baseUrl, mockResumeItems, { timeout: AxiosTimeoutInMs });
+            expect(mockedAxios.put).toHaveBeenCalledWith(ResumeApiRoute, mockResumeItems, { timeout: AxiosTimeoutInMs });
         });
 
         it('returns the updated resume items', async () => {

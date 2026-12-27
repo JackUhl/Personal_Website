@@ -29,7 +29,6 @@ jobs:
           cd ~/Personal_Website
 
           echo "Injecting client environment variables..."
-          echo "VITE_API_URL=${{ secrets.VITE_API_URL }}" >> client/.env
           echo "VITE_PROXY_URL=${{ secrets.VITE_PROXY_URL }}" >> client/.env
 
           echo "Injecting server environment variables..."

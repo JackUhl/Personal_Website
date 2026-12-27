@@ -20,8 +20,7 @@ jobs:
       # Inject dummy client env file
       - name: Create client .env
         run: |
-          echo "VITE_API_URL=http://localhost:3000/api" > client/.env
-          echo "VITE_PROXY_URL=http://localhost:3000" >> client/.env
+          echo "VITE_PROXY_URL=http://localhost:3000" > client/.env
 
       # Inject dummy server env file
       - name: Create server .env

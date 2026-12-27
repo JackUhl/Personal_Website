@@ -32,8 +32,7 @@ describe('AuthenticationService', () => {
 
         await AuthenticationService.GetAuthenticationStatus();
 
-        const expectedUrl = `${import.meta.env.VITE_API_URL}${AuthenticationApiRoute}`;
-        expect(mockedAxios.get).toHaveBeenCalledWith(expectedUrl, { timeout: AxiosTimeoutInMs });
+        expect(mockedAxios.get).toHaveBeenCalledWith(AuthenticationApiRoute, { timeout: AxiosTimeoutInMs });
     });
 
     it('GetAuthenticationStatus returns the authentication status from the response', async () => {

@@ -71,16 +71,12 @@ npm i
 Create a .env file at the root of the /client directory and populate it with the following environment variables.
 | Name | Description |
 | ------ | ------ |
-| VITE_API_URL | The URL the front-end will be accessed from |
 | VITE_PROXY_URL | The URL the front-end will proxy for the back-end requests |
 
 Example values for local development:
 ```sh
-VITE_API_URL=http://localhost:5173
 VITE_PROXY_URL=http://localhost:3000
 ```
-
-Quick note: To take advantage of hotloading the UI for local development you need to make sure that the front-end is running on it's own (http://localhost:5173) and it's proxying its requests to the back-end application (http://localhost:3000). In the normal live hosted version, the back-end is serving the compiled front-end code, so the URLs should be the same value of (https://jacksonuhl.com).
 
 ./client/package.json scripts:
 | Name | Description |
@@ -172,5 +168,4 @@ This project takes advantage of Github actions to detect when changes are pushed
 | AWS_S3_REGION | S3 bucket region |
 | AWS_ACCESS_KEY_ID | AWS personal website user key |
 | AWS_SECRET_ACCESS_KEY | AWS personal website user secret |
-| VITE_API_URL | The URL the front-end will be accessed from |
 | VITE_PROXY_URL | The URL the front-end will proxy for the back-end requests |
