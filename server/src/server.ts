@@ -37,10 +37,11 @@ app.set('trust proxy', 1);
 const isProduction = process.env.NODE_ENV as string == "production"
 
 // Add middleware
-if(isProduction) {
+if (isProduction) {
     app.use("/api", rateLimit({
         windowMs: 15 * 60 * 1000,
         max: 100,
+        skip: (req) => req.path === '/health',
         standardHeaders: true,
         legacyHeaders: false,
     }));
@@ -93,6 +94,11 @@ if (!isProduction) {
         });
     });
 }
+
+// Healthcheck
+app.get('/api/health', (_req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
 
 const InitializeServer = async () => {
     // Clients

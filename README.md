@@ -19,6 +19,11 @@ This project was created to be a digital repository of my acomplishments and ski
 
 ## API Endpoints
 
+#### Health
+| Method | Path | Auth | Description | Response Codes |
+| ------ | ---- | ---- | ----------- | -------------- |
+| GET | /api/health | No | Process health check | 200 |
+
 #### Auth
 | Method | Path | Auth | Description | Response Codes |
 | ------ | ---- | ---- | ----------- | -------------- |
