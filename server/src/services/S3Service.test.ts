@@ -29,7 +29,7 @@ describe("CreateS3Service", () => {
         expect(result).toEqual({ Body: "file-stream" });
     });
 
-    it("UploadFile sends PutObjectCommand and returns key", async () => {
+    it("StoreFile sends PutObjectCommand and returns key", async () => {
         vi.stubEnv("AWS_S3_BUCKET_NAME", "test-bucket");
 
         const send = vi.fn().mockResolvedValue({});

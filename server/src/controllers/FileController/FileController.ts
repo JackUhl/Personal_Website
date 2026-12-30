@@ -2,7 +2,7 @@ import "multer";
 
 import { Request, Response } from "express";
 
-import { UploadHandler } from "../../handlers/UploadHandler/UploadHandler";
+import { FileHandler } from "../../handlers/FileHandler/FileHandler";
 import { HasErrorName } from "../../utilities/helpers/ErrorHelper/ErrorHelper";
 
 const supportedMimeTypes = [
@@ -15,15 +15,15 @@ const supportedMimeTypes = [
 
 const maxFileSize = 175 * 1024 * 1024; // 175MB
 
-type UploadControllerDependencies = UploadHandler;
+type FileControllerDependencies = FileHandler;
 
-export type UploadController = {
+export type FileController = {
     GetFile: (req: Request, res: Response) => Promise<void | Response>;
     PostFile: (req: Request, res: Response) => Promise<void | Response>;
     DeleteFile: (req: Request, res: Response) => Promise<void | Response>;
 }
 
-export const CreateUploadController = (dependencies: UploadControllerDependencies): UploadController => {
+export const CreateFileController = (dependencies: FileControllerDependencies): FileController => {
     const GetFile = async (req: Request, res: Response) => {
         try {
             const key = req.params[0];

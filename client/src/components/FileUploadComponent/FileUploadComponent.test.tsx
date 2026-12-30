@@ -9,8 +9,8 @@ const { mockPostFile, mockDeleteFile } = vi.hoisted(() => ({
     mockDeleteFile: vi.fn(),
 }));
 
-vi.mock('../../services/UploadService/UploadService', () => ({
-    UploadService: { PostFile: mockPostFile, DeleteFile: mockDeleteFile },
+vi.mock('../../services/FileService/FileService', () => ({
+    FileService: { PostFile: mockPostFile, DeleteFile: mockDeleteFile },
 }));
 
 vi.mock('../InputComponents/TextInputComponent/TextInputComponent', () => ({

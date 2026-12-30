@@ -5,8 +5,8 @@ import { BlogContentType } from '../../models/enums/BlogContentType';
 import { BlogItem, BlogItemKeys, defaultTextContent } from '../../models/objects/BlogItem';
 import BlogArticleFormComponent from './BlogArticleFormComponent';
 
-vi.mock('../../services/UploadService/UploadService', () => ({
-    UploadService: { GetFile: (key: string) => `http://mocked/${key}`, PostUpload: vi.fn() },
+vi.mock('../../services/FileService/FileService', () => ({
+    FileService: { GetFile: (key: string) => `http://mocked/${key}`, PostFile: vi.fn() },
 }));
 
 const makeBlogItem = (contentOverride: BlogItem['content'] = []): BlogItem => ({

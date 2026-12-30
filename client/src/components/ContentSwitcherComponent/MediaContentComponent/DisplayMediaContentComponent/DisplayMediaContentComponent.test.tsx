@@ -11,8 +11,8 @@ vi.mock('../../../../hooks/useIsMobile/useIsMobile', () => ({
     useIsMobile: mockUseIsMobile,
 }));
 
-vi.mock('../../../../services/UploadService/UploadService', () => ({
-    UploadService: {
+vi.mock('../../../../services/FileService/FileService', () => ({
+    FileService: {
         GetFile: (key: string) => `http://mocked/${key}`,
     },
 }));

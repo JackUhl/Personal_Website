@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { TechnicalSkillItem } from '../../../../models/objects/ResumeItems';
 import DisplayTechnicalSkillsComponent from './DisplayTechnicalSkillsComponent';
 
-vi.mock('../../../../services/UploadService/UploadService', () => ({
-    UploadService: {
+vi.mock('../../../../services/FileService/FileService', () => ({
+    FileService: {
         GetFile: (key: string) => `https://cdn.example.com/${key}`,
     },
 }));
@@ -23,7 +23,7 @@ describe('DisplayTechnicalSkillsComponent', () => {
         expect(screen.getByText('React')).toBeInTheDocument();
     });
 
-    it('renders an icon for each skill using the URL from UploadService', () => {
+    it('renders an icon for each skill using the URL from FileService', () => {
         render(<DisplayTechnicalSkillsComponent technicalSkills={mockSkills} />);
 
         const icons = screen.getAllByTestId('technical-skill-icon')

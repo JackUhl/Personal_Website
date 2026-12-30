@@ -3,14 +3,14 @@ import { describe, expect, it, vi } from 'vitest';
 
 import DisplayResumeDocumentComponent from './DisplayResumeDocumentComponent';
 
-vi.mock('../../../../services/UploadService/UploadService', () => ({
-    UploadService: {
+vi.mock('../../../../services/FileService/FileService', () => ({
+    FileService: {
         GetFile: (key: string) => `https://cdn.example.com/${key}`,
     },
 }));
 
 describe('DisplayResumeDocumentComponent', () => {
-    it('links to the correct file URL from UploadService', () => {
+    it('links to the correct file URL from FileService', () => {
         render(<DisplayResumeDocumentComponent resumeDocument={{ data: 'resume.pdf' }} />);
 
         expect(screen.getByRole('link', { name: /view as pdf/i })).toHaveAttribute(

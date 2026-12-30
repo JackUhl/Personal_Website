@@ -2,8 +2,8 @@ import axios, { AxiosResponse } from "axios";
 import { beforeEach,describe, expect, it, vi } from "vitest";
 
 import { AxiosLongTimeoutInMs } from "../../models/constants/ConfigurationConstants";
-import { UploadApiRoute } from "../../models/constants/RouteConstants";
-import { UploadService } from "./UploadService";
+import { FileApiRoute } from "../../models/constants/RouteConstants";
+import { FileService } from "./FileService";
 
 vi.mock("axios");
 
@@ -19,21 +19,21 @@ function createResponse<T>(data: T): AxiosResponse<T> {
     };
 }
 
-describe('UploadService', () => {
+describe('FileService', () => {
     beforeEach(() => {
         vi.clearAllMocks();
     });
 
     describe('GetFile', () => {
         it('returns the correct URL for a given key', () => {
-            const result = UploadService.GetFile('my-image.png');
+            const result = FileService.GetFile('my-image.png');
 
-            expect(result).toBe(`${UploadApiRoute}/my-image.png`);
+            expect(result).toBe(`${FileApiRoute}/my-image.png`);
         });
 
         it('returns different URLs for different keys', () => {
-            expect(UploadService.GetFile('file-a.png')).toBe(`${UploadApiRoute}/file-a.png`);
-            expect(UploadService.GetFile('file-b.pdf')).toBe(`${UploadApiRoute}/file-b.pdf`);
+            expect(FileService.GetFile('file-a.png')).toBe(`${FileApiRoute}/file-a.png`);
+            expect(FileService.GetFile('file-b.pdf')).toBe(`${FileApiRoute}/file-b.pdf`);
         });
     });
 
@@ -42,10 +42,10 @@ describe('UploadService', () => {
             mockedAxios.post.mockResolvedValueOnce(createResponse('uploaded-key.png'));
 
             const file = new File(['content'], 'test.png', { type: 'image/png' });
-            await UploadService.PostFile(file);
+            await FileService.PostFile(file);
 
             expect(mockedAxios.post).toHaveBeenCalledWith(
-                UploadApiRoute,
+                FileApiRoute,
                 expect.any(FormData),
                 { timeout: AxiosLongTimeoutInMs, headers: { "Content-Type": "multipart/form-data" } }
             );
@@ -55,7 +55,7 @@ describe('UploadService', () => {
             mockedAxios.post.mockResolvedValueOnce(createResponse('uploaded-key.png'));
 
             const file = new File(['content'], 'test.png', { type: 'image/png' });
-            await UploadService.PostFile(file);
+            await FileService.PostFile(file);
 
             const [, formData] = mockedAxios.post.mock.calls[0];
             expect((formData as FormData).get('file')).toBe(file);
@@ -65,17 +65,17 @@ describe('UploadService', () => {
             mockedAxios.post.mockResolvedValueOnce(createResponse('uploaded-key.png'));
 
             const file = new File(['content'], 'test.png', { type: 'image/png' });
-            const response = await UploadService.PostFile(file);
+            const response = await FileService.PostFile(file);
 
             expect(response.data).toBe('uploaded-key.png');
         });
 
         it('propagates errors from axios', async () => {
-            mockedAxios.post.mockRejectedValueOnce(new Error('upload failed'));
+            mockedAxios.post.mockRejectedValueOnce(new Error('file failed'));
 
             const file = new File(['content'], 'test.png', { type: 'image/png' });
 
-            await expect(UploadService.PostFile(file)).rejects.toThrow('upload failed');
+            await expect(FileService.PostFile(file)).rejects.toThrow('file failed');
         });
     });
 
@@ -83,15 +83,15 @@ describe('UploadService', () => {
         it('calls delete with the correct URL', async () => {
             mockedAxios.delete.mockResolvedValueOnce(createResponse(undefined));
 
-            await UploadService.DeleteFile('uploaded-key.png');
+            await FileService.DeleteFile('uploaded-key.png');
 
-            expect(mockedAxios.delete).toHaveBeenCalledWith(`${UploadApiRoute}/uploaded-key.png`);
+            expect(mockedAxios.delete).toHaveBeenCalledWith(`${FileApiRoute}/uploaded-key.png`);
         });
 
         it('propagates errors from axios', async () => {
             mockedAxios.delete.mockRejectedValueOnce(new Error('delete failed'));
 
-            await expect(UploadService.DeleteFile('uploaded-key.png')).rejects.toThrow('delete failed');
+            await expect(FileService.DeleteFile('uploaded-key.png')).rejects.toThrow('delete failed');
         });
     });
 });

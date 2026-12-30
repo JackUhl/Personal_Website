@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { CreateUploadController } from "./UploadController";
+import { CreateFileController } from "./FileController";
 
 type MockRequest = Pick<Request, "params" | "file">;
 type MockResponse = Pick<Response, "status" | "send" | "json" | "set">;
@@ -28,7 +28,7 @@ const createNamedError = (name: string): Error => {
     return error;
 };
 
-describe("CreateUploadController", () => {
+describe("CreateFileController", () => {
     beforeEach(() => {
         vi.clearAllMocks();
     });
@@ -45,7 +45,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = { params: { 0: "images/file.png" } } as unknown as MockRequest;
             const res = createMockResponse();
 
@@ -64,7 +64,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = { params: { 0: "missing.png" } } as unknown as MockRequest;
             const res = createMockResponse();
 
@@ -81,7 +81,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = { params: { 0: "private.pdf" } } as unknown as MockRequest;
             const res = createMockResponse();
 
@@ -98,7 +98,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = { params: { 0: "any-key" } } as unknown as MockRequest;
             const res = createMockResponse();
 
@@ -117,7 +117,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = {} as MockRequest;
             const res = createMockResponse();
 
@@ -135,7 +135,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = {
                 file: {
                     mimetype: "text/plain",
@@ -158,7 +158,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = {
                 file: {
                     mimetype: "application/pdf",
@@ -181,7 +181,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = {
                 file: {
                     mimetype: "image/jpeg",
@@ -197,14 +197,14 @@ describe("CreateUploadController", () => {
             expect(res.json).toHaveBeenCalledWith("uploaded-key");
         });
 
-        it("returns 500 when upload handler throws", async () => {
+        it("returns 500 when file handler throws", async () => {
             const dependencies = {
                 HandleRetrieveBucket: vi.fn(),
-                HandlePostBucket: vi.fn().mockRejectedValue(new Error("upload failed")),
+                HandlePostBucket: vi.fn().mockRejectedValue(new Error("file failed")),
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = {
                 file: {
                     mimetype: "image/png",
@@ -219,14 +219,14 @@ describe("CreateUploadController", () => {
             expect(res.send).toHaveBeenCalledTimes(1);
         });
 
-        it("returns 403 when upload handler throws access denied", async () => {
+        it("returns 403 when file handler throws access denied", async () => {
             const dependencies = {
                 HandleRetrieveBucket: vi.fn(),
                 HandlePostBucket: vi.fn().mockRejectedValue(createNamedError("AccessDenied")),
                 HandleDeleteBucket: vi.fn(),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = {
                 file: {
                     mimetype: "image/png",
@@ -250,7 +250,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn().mockResolvedValue("deleted-key"),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = { params: { 0: "images/file.png" } } as unknown as MockRequest;
             const res = createMockResponse();
 
@@ -268,7 +268,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn().mockRejectedValue(createNamedError("AccessDenied")),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = { params: { 0: "private/file.png" } } as unknown as MockRequest;
             const res = createMockResponse();
 
@@ -285,7 +285,7 @@ describe("CreateUploadController", () => {
                 HandleDeleteBucket: vi.fn().mockRejectedValue(new Error("delete failed")),
             };
 
-            const controller = CreateUploadController(dependencies);
+            const controller = CreateFileController(dependencies);
             const req = { params: { 0: "images/file.png" } } as unknown as MockRequest;
             const res = createMockResponse();
 

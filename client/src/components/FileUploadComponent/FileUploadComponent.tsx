@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import { UploadService } from "../../services/UploadService/UploadService";
+import { FileService } from "../../services/FileService/FileService";
 import { alignItemsCenter, columnGap, flexRow, justifyContentCenter, spacing } from "../../styling/shared.module.css";
 import { classNameJoin } from "../../utilities/helpers/ClassnameJoiner/ClassnameJoiner";
 import TextInputComponent from "../InputComponents/TextInputComponent/TextInputComponent";
@@ -20,7 +20,7 @@ export default function FileUploadComponent(props: IFileUploadComponent) {
             const file = event.target.files[0];
             setIsPostLoading(true);
             try {
-                const response = await UploadService.PostFile(file);
+                const response = await FileService.PostFile(file);
                 props.onUpload(response.data);
             } finally {
                 setIsPostLoading(false);
@@ -39,7 +39,7 @@ export default function FileUploadComponent(props: IFileUploadComponent) {
 
         setIsDeleteLoading(true);
         try {
-            await UploadService.DeleteFile(props.value);
+            await FileService.DeleteFile(props.value);
             props.onDelete?.();
         } finally {
             setIsDeleteLoading(false);

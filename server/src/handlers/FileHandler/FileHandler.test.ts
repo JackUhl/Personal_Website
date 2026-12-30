@@ -1,10 +1,10 @@
 import crypto from "crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { CreateUploadHandler } from "./UploadHandler";
+import { CreateFileHandler } from "./FileHandler";
 
 
-describe("CreateUploadHandler", () => {
+describe("CreateFileHandler", () => {
     afterEach(() => {
         vi.clearAllMocks();
     });
@@ -21,7 +21,7 @@ describe("CreateUploadHandler", () => {
             DeleteFile: vi.fn(),
         };
 
-        const handler = CreateUploadHandler(dependencies);
+        const handler = CreateFileHandler(dependencies);
 
         const result = await handler.HandleRetrieveBucket("image.png");
 
@@ -29,7 +29,7 @@ describe("CreateUploadHandler", () => {
         expect(result).toEqual(retrieveResponse);
     });
 
-    it("HandlePostBucket uploads with generated key and returns that key", async () => {
+    it("HandlePostBucket stores with generated key and returns that key", async () => {
         vi.spyOn(crypto, "randomBytes").mockImplementation(((size: number, callback?: (err: Error | null, buf: Buffer) => void) => {
             const bytes = Buffer.from([0xde, 0xad, 0xbe, 0xef]);
 
@@ -47,7 +47,7 @@ describe("CreateUploadHandler", () => {
             DeleteFile: vi.fn(),
         };
 
-        const handler = CreateUploadHandler(dependencies);
+        const handler = CreateFileHandler(dependencies);
 
         const file = {
             originalname: "photo.jpg",
@@ -69,7 +69,7 @@ describe("CreateUploadHandler", () => {
             DeleteFile: vi.fn().mockResolvedValue(undefined),
         };
 
-        const handler = CreateUploadHandler(dependencies);
+        const handler = CreateFileHandler(dependencies);
 
         await handler.HandleDeleteBucket("deleted-image.png");
 

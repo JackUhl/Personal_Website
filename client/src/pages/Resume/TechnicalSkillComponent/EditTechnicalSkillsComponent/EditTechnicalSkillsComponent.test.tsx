@@ -5,8 +5,8 @@ import { beforeEach,describe, expect, it, vi } from 'vitest';
 import { TechnicalSkillItem } from '../../../../models/objects/ResumeItems';
 import EditTechnicalSkillsComponent from './EditTechnicalSkillsComponent';
 
-vi.mock('../../../../services/UploadService/UploadService', () => ({
-    UploadService: {
+vi.mock('../../../../services/FileService/FileService', () => ({
+    FileService: {
         GetFile: (key: string) => `https://cdn.example.com/${key}`,
     },
 }));

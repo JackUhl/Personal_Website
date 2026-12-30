@@ -1,18 +1,18 @@
 import crypto from "crypto";
 
-type UploadHandlerDependencies = {
+type FileHandlerDependencies = {
     RetrieveFile: (key: string) => Promise<{ ContentType?: string; Body?: unknown }>;
     UploadFile: (file: Buffer, key: string, contentType: string) => Promise<string>;
     DeleteFile: (key: string) => Promise<void>;
 }
 
-export type UploadHandler = {
+export type FileHandler = {
     HandleRetrieveBucket: (key: string) => Promise<{ ContentType?: string; Body?: unknown }>;
     HandlePostBucket: (file: Express.Multer.File) => Promise<string>;
     HandleDeleteBucket: (key: string) => Promise<void>;
 }
 
-export const CreateUploadHandler = (dependencies: UploadHandlerDependencies): UploadHandler => {
+export const CreateFileHandler = (dependencies: FileHandlerDependencies): FileHandler => {
     const HandleRetrieveBucket = async (key: string): Promise<{ ContentType?: string; Body?: unknown }> => {
         return dependencies.RetrieveFile(key);
     };

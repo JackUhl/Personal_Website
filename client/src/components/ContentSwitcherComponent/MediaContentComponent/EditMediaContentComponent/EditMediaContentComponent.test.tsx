@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { defaultMediaContent } from '../../../../models/objects/BlogItem';
 import EditMediaContentComponent from './EditMediaContentComponent';
 
-vi.mock('../../../../services/UploadService/UploadService', () => ({
-    UploadService: {
+vi.mock('../../../../services/FileService/FileService', () => ({
+    FileService: {
         GetFile: vi.fn((value: string) => `http://mocked/${value}`),
         PostUpload: vi.fn(),
     },

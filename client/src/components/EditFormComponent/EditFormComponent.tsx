@@ -3,7 +3,7 @@ import { ChangeEvent } from "react";
 import closeSvg from "../../assets/svg/close.svg";
 import plusSvg from "../../assets/svg/plus.svg"
 import { InputType } from "../../models/enums/InputType";
-import { UploadService } from "../../services/UploadService/UploadService";
+import { FileService } from "../../services/FileService/FileService";
 import { alignItemsCenter, flexColumn, flexGrow, flexRow, fullWidth, icon, justifyContentCenter, spacing } from "../../styling/shared.module.css";
 import { classNameJoin } from "../../utilities/helpers/ClassnameJoiner/ClassnameJoiner";
 import FileUploadComponent from "../FileUploadComponent/FileUploadComponent";
@@ -109,7 +109,7 @@ export default function EditFormComponent<T>(props: IEditFormComponent<T>) {
                     />
                     <div className={classNameJoin([flexRow, justifyContentCenter, alignItemsCenter])}>
                         {value && <img
-                            src={UploadService.GetFile(value)}
+                            src={FileService.GetFile(value)}
                             className={svgIcon}
                         />}
                     </div>
@@ -129,7 +129,7 @@ export default function EditFormComponent<T>(props: IEditFormComponent<T>) {
                     />
                     <div className={classNameJoin([flexRow, justifyContentCenter, alignItemsCenter])}>
                         {value && <HrefButtonComponent
-                            href={UploadService.GetFile(value)}
+                            href={FileService.GetFile(value)}
                             openInNewTab={true}
                         >
                             <p>View PDF</p>
@@ -150,7 +150,7 @@ export default function EditFormComponent<T>(props: IEditFormComponent<T>) {
                         onChange={(event) => handleInputChange(event, propertyName, fieldArrayValueIndex)}
                     />
                     {value && <img
-                        src={UploadService.GetFile(value)}
+                        src={FileService.GetFile(value)}
                         className={fullWidth}
                     />}
                 </>

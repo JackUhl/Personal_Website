@@ -11,11 +11,11 @@ import swaggerUi from "swagger-ui-express";
 
 import { AuthenticationCallback, AuthenticationLogout, GetAuthenticationStatus } from './controllers/AuthenticationController/AuthenticationController';
 import { CreateBlogController } from './controllers/BlogController/BlogController';
+import { CreateFileController } from './controllers/FileController/FileController';
 import { CreateResumeController } from './controllers/ResumeController/ResumeController';
-import { CreateUploadController } from './controllers/UploadController/UploadController';
 import { CreateBlogHandler } from './handlers/BlogHandler/BlogHandler';
+import { CreateFileHandler } from './handlers/FileHandler/FileHandler';
 import { CreateResumeHandler } from './handlers/ResumeHandler/ResumeHandler';
-import { CreateUploadHandler } from './handlers/UploadHandler/UploadHandler';
 import { EnsureAuthenticated } from './middleware/AuthenticationMiddleware';
 import { AuthenticationDatabase, BlogDatabase, ResumeDatabase, SessionsCollection } from './models/constants/MongoConstants';
 import { CreateBlogRepository } from './repositories/BlogRepository/BlogRepository';
@@ -26,7 +26,7 @@ import { CreateMongooseClient } from './utilities/factories/MongooseClientFactor
 import { CreateMongoSessionStore } from './utilities/factories/MongoSessionStoreFactory/MongoSessionStoreFactory';
 import { CreateS3Client } from './utilities/factories/S3ClientFactory/S3ClientFactory';
 
-const upload = multer({ storage: multer.memoryStorage() });
+const fileMiddleware = multer({ storage: multer.memoryStorage() });
 
 const app = express();
 
@@ -116,7 +116,7 @@ const InitializeServer = async () => {
     // Handlers
     const resumeHandler = CreateResumeHandler(resumeRepository);
     const blogHandler = CreateBlogHandler(blogRepository);
-    const uploadHandler = CreateUploadHandler({
+    const fileHandler = CreateFileHandler({
         RetrieveFile: s3Service.RetrieveFile,
         UploadFile: s3Service.UploadFile,
         DeleteFile: s3Service.DeleteFile
@@ -125,7 +125,7 @@ const InitializeServer = async () => {
     // Controllers
     const resumeController = CreateResumeController(resumeHandler);
     const blogController = CreateBlogController(blogHandler);
-    const uploadController = CreateUploadController(uploadHandler);
+    const fileController = CreateFileController(fileHandler);
 
     // API paths
     // Authentication
@@ -157,10 +157,10 @@ const InitializeServer = async () => {
     */ EnsureAuthenticated, blogController.PutBlog);
     app.delete('/api/blog/:blogId', /* #swagger.tags = ['Blog'] */ EnsureAuthenticated, blogController.DeleteBlog);
 
-    // Upload
-    app.get('/api/upload/*', /* #swagger.tags = ['Upload'] */ uploadController.GetFile);
-    app.post('/api/upload', /* #swagger.tags = ['Upload'] */ EnsureAuthenticated, upload.single('file'), uploadController.PostFile);
-    app.delete('/api/upload/*', /* #swagger.tags = ['Upload'] */ EnsureAuthenticated, uploadController.DeleteFile);
+    // File
+    app.get('/api/file/*', /* #swagger.tags = ['File'] */ fileController.GetFile);
+    app.post('/api/file', /* #swagger.tags = ['File'] */ EnsureAuthenticated, fileMiddleware.single('file'), fileController.PostFile);
+    app.delete('/api/file/*', /* #swagger.tags = ['File'] */ EnsureAuthenticated, fileController.DeleteFile);
 
     // Serve static client
     app.get('*', (req, res) => {

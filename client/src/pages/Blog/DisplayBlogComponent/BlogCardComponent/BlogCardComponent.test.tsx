@@ -13,8 +13,8 @@ vi.mock('react-router-dom', async (importOriginal) => ({
     useNavigate: () => mockNavigate,
 }));
 
-vi.mock('../../../../services/UploadService/UploadService', () => ({
-    UploadService: {
+vi.mock('../../../../services/FileService/FileService', () => ({
+    FileService: {
         GetFile: (key: string) => `https://cdn.example.com/${key}`,
     },
 }));
@@ -53,7 +53,7 @@ describe('BlogCardComponent', () => {
         expect(screen.getByText('A short description')).toBeInTheDocument();
     });
 
-    it('renders the image using the URL from UploadService', () => {
+    it('renders the image using the URL from FileService', () => {
         customRender();
 
         expect(screen.getByRole('img')).toHaveAttribute('src', 'https://cdn.example.com/cover.jpg');

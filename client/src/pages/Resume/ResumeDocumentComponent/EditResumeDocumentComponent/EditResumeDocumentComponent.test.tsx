@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import EditResumeDocumentComponent from './EditResumeDocumentComponent';
 
-vi.mock('../../../../services/UploadService/UploadService', () => ({
-    UploadService: {
+vi.mock('../../../../services/FileService/FileService', () => ({
+    FileService: { 
         GetFile: (key: string) => `https://cdn.example.com/${key}`,
         PostUpload: vi.fn(),
     },

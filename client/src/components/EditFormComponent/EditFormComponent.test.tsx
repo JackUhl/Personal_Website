@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { InputType } from '../../models/enums/InputType';
 import EditFormComponent from './EditFormComponent';
 
-vi.mock('../../services/UploadService/UploadService', () => ({
-    UploadService: {
+vi.mock('../../services/FileService/FileService', () => ({
+    FileService: {
         GetFile: (key: string) => `http://mocked/${key}`,
         DeleteFile: vi.fn().mockResolvedValue(undefined),
     },
